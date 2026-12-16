@@ -438,6 +438,12 @@ $$(".logo-img").forEach((img) => {
     $$(".pl-title").forEach((e) => (e.textContent = "Halloween Soundtrack"));
     $$(".pl-artist").forEach((e) => (e.textContent = "Synth Mystery Pulse · Pixabay"));
   }
+  // Christmas track until La Posada is over (Dec 19, 6 AM Idaho)
+  if (Date.now() < new Date("2026-12-19T06:00:00-07:00").getTime()) {
+    audio.src = "media/music-xmas.mp3?v=1";
+    $$(".pl-title").forEach((e) => (e.textContent = "Christmas Soundtrack"));
+    $$(".pl-artist").forEach((e) => (e.textContent = "BFCMUSIC · Pixabay"));
+  }
   try {
     const v = sessionStorage.getItem("rulitt-vol"); if (v !== null) vol.value = v;
     const tm = +sessionStorage.getItem("rulitt-time"); if (tm) audio.currentTime = tm;
