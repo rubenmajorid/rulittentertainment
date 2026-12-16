@@ -280,10 +280,10 @@ function render() {
     v.innerHTML = `<div class="mail">
       <div class="panel"><h2>📣 Enviar flyer a suscriptores</h2>
         <p class="note" style="margin-bottom:12px">Se envía desde r.u.littentertainment@gmail.com a <b>${active.length}</b> suscriptores activos. Gmail permite unos <b>${DATA.quota ?? 100}</b> correos más hoy. Cada correo lleva su link para darse de baja.</p>
-        <label class="field">Asunto<input class="in" id="mSub" placeholder="🎃 El Apagón — Early Bird $20 · Viernes 30 de octubre"></label>
+        <label class="field">Asunto<input class="in" id="mSub" placeholder="🎄 La Posada · Banda vs Sonidero — Viernes 18 de diciembre"></label>
         <label class="field">Imagen / flyer
           <input class="in" type="file" id="mFile" accept="image/*">
-          <div class="chips"><button class="btn sm ghost" type="button" id="mApagon">Usar flyer de El Apagón</button><button class="btn sm ghost" type="button" id="mNoImg">Sin imagen</button></div></label>
+          <div class="chips"><button class="btn sm ghost" type="button" id="mApagon">Usar flyer de La Posada</button><button class="btn sm ghost" type="button" id="mNoImg">Sin imagen</button></div></label>
         <label class="field">Mensaje<textarea class="in" id="mMsg" placeholder="Escribe el mensaje… (puedes usar inglés y español)"></textarea></label>
         <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:8px">
           <label class="field">Texto del botón<input class="in" id="mBtn" value="Get tickets"></label>
@@ -313,7 +313,7 @@ function render() {
         <div style="text-align:center;padding:14px;border-top:1px solid #222;font-size:10px;color:#8a8a8a">R.U.LITT Entertainment · Idaho, USA · Unsubscribe / Darse de baja</div></div>`;
     };
     ["mMsg", "mBtn"].forEach((id) => ($("#" + id).oninput = prev));
-    $("#mApagon").onclick = () => { img = "https://rulittentertainment.com/media/events/apagon-v2.jpg"; imgData = ""; $("#mFile").value = ""; prev(); };
+    $("#mApagon").onclick = () => { img = "https://rulittentertainment.com/media/events/posada-en.jpg"; imgData = ""; $("#mFile").value = ""; prev(); };
     $("#mNoImg").onclick = () => { img = ""; imgData = ""; $("#mFile").value = ""; prev(); };
     $("#mFile").onchange = () => {   // shrink to max 1200px JPEG in the browser
       const f = $("#mFile").files[0]; if (!f) return;

@@ -2,19 +2,20 @@
    Event tickets paid directly to R.U.LITT's Venmo (business profile).
    ========================================================= */
 const EVENT = {
-  id: "APAGON",                 // short tag used in ticket codes
-  name: "El Apagón Halloween Party",
-  date: "Fri Oct 30, 2026 · 9PM–2AM",
+  id: "POSADA",                 // short tag used in ticket codes
+  name: "La Posada · Banda vs Sonidero",
+  date: "Fri Dec 18, 2026 · 9PM",
   venue: "La Cabañita at The Mint, 116 S. Main St., Hailey, ID",
   venmoUser: "REntertainment100",       // venmo.com/u/REntertainment100 (business)
   tiers: [                               // sold online
-    { id: "EB",  en: "Early Bird", es: "Early Bird (preventa)", price: 20, people: 1, noteEn: "1 person", noteEs: "1 persona" },
-    { id: "VIP", en: "VIP Table",  es: "Mesa VIP",              price: 150, people: 4, noteEn: "Table for 4 + bottle of Patrón", noteEs: "Mesa para 4 + botella de Patrón" },
+    { id: "GA",  en: "General Admission", es: "Entrada general", price: 20,  people: 1, noteEn: "1 person", noteEs: "1 persona" },
+    { id: "VIP", en: "VIP Table",         es: "Mesa VIP",        price: 100, table: true, noteEn: "Per table", noteEs: "Por mesa" },
   ],
-  doorPrice: 30,                         // shown as info only (paid at the door)
+  doorPrice: null,                       // not announced
   maxPerOrder: 10,
-  flyer: "media/events/apagon-v2.jpg",
-  salesEnd: "2026-10-29T00:00:00-06:00", // presale ended — tickets only at the door
+  flyer: "media/events/posada-en.jpg",
+  flyerEs: "media/events/posada-es.jpg",
+  salesEnd: "2026-12-18T21:00:00-07:00", // online sales close when doors open
 };
 
 (() => {
@@ -24,7 +25,7 @@ const EVENT = {
   const tier = () => EVENT.tiers.find((x) => x.id === (form.tier?.value || EVENT.tiers[0].id)) || EVENT.tiers[0];
 
   if (EVENT.flyer) {
-    $("#tixFlyer").innerHTML = `<img src="${EVENT.flyer}" alt="${esc(EVENT.name)}">`;
+    $("#tixFlyer").innerHTML = `<img src="${lang === "es" && EVENT.flyerEs ? EVENT.flyerEs : EVENT.flyer}"${EVENT.flyerEs ? ` data-src-es="${EVENT.flyerEs}"` : ""} alt="${esc(EVENT.name)}">`;
     $("#tixFlyer").classList.add("has-img");
   }
 
@@ -33,10 +34,12 @@ const EVENT = {
     $("#tixTiers").innerHTML = EVENT.tiers.map((x) => `
       <label class="tix-tier"><input type="radio" name="tier" value="${x.id}"${x.id === cur ? " checked" : ""}>
         <span class="tt-name">${t(x.en, x.es)}</span><span class="tt-price">${money(x.price)}</span><span class="tt-note">${t(x.noteEn, x.noteEs)}</span></label>`).join("")
-      + `<p class="tix-door">${t("At the door", "En la puerta")}: <b>${money(EVENT.doorPrice)}</b> · ${t("buy online and save", "compra en línea y ahorra")}</p>`;
+      + (EVENT.doorPrice ? `<p class="tix-door">${t("At the door", "En la puerta")}: <b>${money(EVENT.doorPrice)}</b> · ${t("buy online and save", "compra en línea y ahorra")}</p>` : "");
   };
   const renderGuests = () => {
-    const n = (parseInt(qty.value, 10) || 1) * tier().people;
+    const q = parseInt(qty.value, 10) || 1, n = q * (tier().people || 1);
+    if (tier().table) { $("#tixGuests").innerHTML = `<p class="tix-party">${t(`<b>${q} VIP ${q > 1 ? "tables" : "table"}</b> reserved under your name — your group enters together with your code.`,
+      `<b>${q} ${q > 1 ? "mesas VIP" : "mesa VIP"}</b> a tu nombre — tu grupo entra junto con tu código.`)}</p>`; return; }
     $("#tixGuests").innerHTML = `<p class="tix-party">${t(`Reservation for <b>${n} ${n > 1 ? "people" : "person"}</b> under your name — your group enters together with your code.`,
       `Reserva para <b>${n} ${n > 1 ? "personas" : "persona"}</b> a tu nombre — tu grupo entra junto con tu código.`)}</p>`;
   };
@@ -70,10 +73,9 @@ const EVENT = {
       form.hidden = true; $("#tixDone").hidden = true;
       const box = document.createElement("div");
       box.className = "tix-door-only";
-      const draw = () => box.innerHTML = `<p class="kicker">${t("Online presale is over", "La preventa en línea terminó")}</p>
-        <h3>${t("Tickets available at the door only", "Entradas disponibles solo en la puerta")}</h3>
-        <p class="tix-door-price">$30</p>
-        <p>${t("Friday, October 30 · 9 PM – 2 AM · La Cabañita at The Mint, 116 S. Main St., Hailey, ID", "Viernes 30 de octubre · 9 PM – 2 AM · La Cabañita at The Mint, 116 S. Main St., Hailey, ID")}</p>
+      const draw = () => box.innerHTML = `<p class="kicker">${t("Online sales are closed", "La venta en línea terminó")}</p>
+        <h3>${t("Tickets available at the door", "Entradas disponibles en la puerta")}</h3>
+        <p>${t("Friday, December 18 · Doors 9 PM · La Cabañita at The Mint, 116 S. Main St., Hailey, ID", "Viernes 18 de diciembre · Abre 9 PM · La Cabañita at The Mint, 116 S. Main St., Hailey, ID")}</p>
         <p class="tix-note">${t("21+ with valid ID. Already bought online? Show your code and ID at the door.", "21+ con ID válida. ¿Ya compraste en línea? Muestra tu código y tu ID en la puerta.")}</p>`;
       draw(); form.parentNode.insertBefore(box, form);
       $("#langBtn")?.addEventListener("click", () => setTimeout(draw, 0));
@@ -94,7 +96,7 @@ const EVENT = {
     update();
     const tr = tier(), q = +qty.value, total = tr.price * q;
     const code = `${EVENT.id}-${tr.id}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
-    const people = q * tr.people;
+    const people = tr.table ? 0 : q * tr.people;
     const order = { people, code, tier: tr.id, tierName: tr.en, unit: tr.price, name: form.name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim(), qty: q, total };
     const btn = $("#tixBtn"); btn.disabled = true;
 
@@ -104,11 +106,11 @@ const EVENT = {
         await fetch(CONFIG.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ _subject: `TICKET ${code} — ${order.name} — ${q} × ${tr.en} ${money(tr.price)} = ${money(total)}`, _template: "table",
             type: "Event ticket (pending Venmo payment)", event: EVENT.name, ticket_type: tr.en, code, name: order.name, email: order.email, phone: order.phone,
-            tickets: q, people, total: money(total), venmo_to: "@" + EVENT.venmoUser, language: lang.toUpperCase() }) });
+            tickets: q, people: tr.table ? "-" : people, total: money(total), venmo_to: "@" + EVENT.venmoUser, language: lang.toUpperCase() }) });
       } catch (err) { /* still let them pay; the Venmo note carries the code */ }
     }
     sendData("ticket", { code, event: EVENT.name, ticket_type: tr.en, qty: q, unit: tr.price, total, name: order.name, email: order.email, phone: order.phone,
-      guests: `${order.name} (${people} ${people > 1 ? "people" : "person"})` });
+      guests: tr.table ? `${order.name} (${q} VIP ${q > 1 ? "tables" : "table"})` : `${order.name} (${people} ${people > 1 ? "people" : "person"})` });
     try { localStorage.setItem("rulitt-ticket-" + EVENT.id, JSON.stringify(order)); } catch (e) {}
     btn.disabled = false;
     showDone(order);
@@ -136,10 +138,10 @@ const EVENT = {
   });
 
   function showDone(o) {
-    const note = `${EVENT.name} – ${o.qty} ${o.tierName} (${o.people || o.qty} ppl) – ${o.code} – ${o.name}`;
+    const note = `${EVENT.name} – ${o.qty} ${o.tierName} – ${o.code} – ${o.name}`;
     const url = `https://venmo.com/${encodeURIComponent(EVENT.venmoUser)}?txn=pay&amount=${o.total.toFixed(2)}&note=${encodeURIComponent(note)}`;
     $("#tixCode").textContent = o.code;
-    $("#tixDoneQty").textContent = `${o.qty} × ${o.tierName} ${money(o.unit)} · ${o.people || o.qty} ${t("people", "personas")}`;
+    $("#tixDoneQty").textContent = o.tier === "VIP" ? `${o.qty} × ${o.tierName} ${money(o.unit)}` : `${o.qty} × ${o.tierName} ${money(o.unit)} · ${o.people || o.qty} ${t("people", "personas")}`;
     $("#tixDoneTotal").textContent = money(o.total);
     $("#tixVenmo").href = url;
     $("#tixVenmo").dataset.web = `https://account.venmo.com/pay?txn=pay&recipients=${encodeURIComponent(EVENT.venmoUser)}&amount=${o.total.toFixed(2)}&note=${encodeURIComponent(note)}`;

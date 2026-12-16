@@ -704,3 +704,49 @@ body.has-event-bar .hero{padding-top:calc(120px + var(--bar-h))}
 .tix-door-only h3{font-family:var(--display);font-weight:400;font-size:clamp(2rem,4vw,2.8rem);line-height:1;margin:6px 0 10px}
 .tix-door-price{font-family:var(--display);font-size:4.5rem;line-height:1;color:#ff2a3d;margin:6px 0 12px}
 .tix-door-only p{color:#cfcfcf}
+
+/* ==== TEMPORARY CHRISTMAS THEME — La Posada (body.theme-xmas, flyer colors: red / pine green / snow) ==== */
+.theme-xmas{--xm-red:#e3121f;--xm-red2:#ff3341;--xm-green:#0f4a2a;--xm-snow:#f4f7fb;--xm-gold:#ffcf6b;--grad:linear-gradient(100deg,#ff3341,#e3121f 55%,#ffcf6b)}
+.theme-xmas .btn-glow,.theme-xmas .chip.active,.theme-xmas .quote-steps b,.theme-xmas .tix-steps b,.theme-xmas .fab-btn.to-top{background:var(--xm-red);color:#fff;box-shadow:0 10px 30px -10px rgba(227,18,31,.8)}
+.theme-xmas .btn-glow:hover{background:var(--xm-red2);box-shadow:0 14px 40px -8px rgba(255,51,65,.8)}
+.theme-xmas .kicker{color:var(--xm-red2)}
+.theme-xmas .hero-title .grad,.theme-xmas .brand-mark,.theme-xmas .pillars b{background:none;-webkit-text-fill-color:currentColor;color:var(--xm-red2);filter:drop-shadow(0 0 24px rgba(227,18,31,.5))}
+.theme-xmas .hero-title .line:first-child,.theme-xmas .h2{color:var(--xm-snow)}
+.theme-xmas .hero{background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(15,74,42,.55),transparent 70%),radial-gradient(ellipse 50% 40% at 85% 10%,rgba(227,18,31,.22),transparent 70%),var(--bg)}
+.theme-xmas .b1,.theme-xmas .b4{color:rgba(227,18,31,.55)}
+.theme-xmas .b2{color:rgba(30,140,80,.5)}
+.theme-xmas .b3{color:rgba(255,207,107,.35)}
+.theme-xmas .eq i{background:linear-gradient(0deg,#e3121f,#1e8c50)}
+.theme-xmas .marquee{background:#03140b;border-color:rgba(30,140,80,.35)}
+.theme-xmas .marquee span:nth-child(3n+1){color:var(--xm-red2)}
+.theme-xmas .marquee span:nth-child(3n+2){color:var(--xm-gold)}
+.theme-xmas .svc-ic{background:rgba(227,18,31,.15);color:var(--xm-red2)}
+.theme-xmas .checks li::before{border-color:var(--xm-red2)}
+.theme-xmas .cta-band{background:linear-gradient(100deg,#0f4a2a,#14603a);color:#fff}
+.theme-xmas .cta-band .h2{color:#fff}
+.theme-xmas .cta-band .btn-light{background:var(--xm-red);color:#fff}
+.theme-xmas .nightlife{background:radial-gradient(ellipse 70% 70% at 50% 0%,rgba(15,74,42,.45),transparent 70%),#040404}
+.theme-xmas .qform input:focus,.theme-xmas .qform select:focus,.theme-xmas .qform textarea:focus{border-color:var(--xm-red2);box-shadow:0 0 0 3px rgba(227,18,31,.25)}
+.theme-xmas .checkgrid label:has(input:checked){border-color:var(--xm-red2);background:rgba(227,18,31,.12)}
+.theme-xmas .checkgrid input,.theme-xmas .pl-vol{accent-color:var(--xm-red)}
+.theme-xmas .pl-btn{background:var(--xm-red);color:#fff}
+.theme-xmas .pl-bars i{background:var(--xm-red2)}
+.theme-xmas .nav-links a::after{background:var(--xm-red2)}
+.theme-xmas .svc::before{background:linear-gradient(100deg,#e3121f,#1e8c50)}
+.theme-xmas .intro-bar{background:var(--xm-red);color:#fff}
+.theme-xmas .intro-mark{color:var(--xm-snow)}
+.theme-xmas .powered b{color:var(--xm-red2)}
+.theme-xmas .lb-nav{border-color:rgba(227,18,31,.6)}
+.theme-xmas .event-bar{background:linear-gradient(90deg,#b30d18,#e3121f 50%,#0f4a2a);color:#fff}
+.theme-xmas .home-event{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(15,74,42,.55),transparent 70%),#030806}
+.theme-xmas .home-event-flyer{border-color:rgba(227,18,31,.55);box-shadow:0 30px 80px -25px rgba(227,18,31,.6),0 0 0 6px rgba(15,74,42,.35)}
+.theme-xmas .limited .dot{background:var(--xm-red2)}
+.theme-xmas .tix-page .tix-hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(15,74,42,.5),transparent 70%)}
+/* falling snow on the hero, event section and tickets page */
+.theme-xmas .hero::after,.theme-xmas .home-event::after,.theme-xmas .tix-hero::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(2.5px 2.5px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 300px 20px,#fff,transparent),radial-gradient(2px 2px at 60px 200px,#fff,transparent);
+  background-size:320px 240px;animation:xmSnow 14s linear infinite}
+.theme-xmas .home-event,.theme-xmas .tix-hero{position:relative;overflow:hidden}
+.theme-xmas .home-event .wrap,.theme-xmas .tix-hero .wrap{position:relative;z-index:3}
+@keyframes xmSnow{from{background-position:0 0}to{background-position:60px 240px}}
+@media (prefers-reduced-motion:reduce){.theme-xmas .hero::after,.theme-xmas .home-event::after,.theme-xmas .tix-hero::after{animation:none}}

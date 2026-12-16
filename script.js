@@ -197,6 +197,10 @@ function applyLang() {
     if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
     el.innerHTML = lang === "es" ? el.dataset.es : el.dataset.en;
   });
+  $$("[data-src-es]").forEach((el) => {
+    if (el.dataset.srcEn === undefined) el.dataset.srcEn = el.getAttribute("src");
+    el.src = lang === "es" ? el.dataset.srcEs : el.dataset.srcEn;
+  });
   $$("[data-ph-es]").forEach((el) => {
     if (el.dataset.phEn === undefined) el.dataset.phEn = el.placeholder;
     el.placeholder = lang === "es" ? el.dataset.phEs : el.dataset.phEn;
@@ -561,16 +565,16 @@ document.addEventListener("submit", (e) => {
   fit(); addEventListener("resize", fit);
 })();
 
-/* ---------- Temporary Halloween theme + home event (auto-off after the event) ---------- */
+/* ---------- Temporary seasonal theme + home event (auto-off after the event) ---------- */
 (() => {
-  const END = new Date("2026-11-01T00:00:00-06:00").getTime();
-  if (Date.now() < END) document.body.classList.add("theme-halloween");
+  if (Date.now() < new Date("2026-11-01T00:00:00-06:00").getTime()) document.body.classList.add("theme-halloween");
+  if (Date.now() < new Date("2026-12-19T06:00:00-07:00").getTime()) document.body.classList.add("theme-xmas");
   const ev = $("#event"); if (!ev) return;
   const until = new Date(ev.dataset.until).getTime();
   if (Date.now() > until) { ev.remove(); return; }
   const out = $("#eventCount");
   const tick = () => {
-    const ms = new Date("2026-10-30T21:00:00-06:00").getTime() - Date.now();
+    const ms = new Date("2026-12-18T21:00:00-07:00").getTime() - Date.now();
     if (ms <= 0) { out.textContent = t("Happening now!", "¡Es hoy!"); return; }
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24;
     out.textContent = t(`Starts in ${d}d ${h}h`, `Empieza en ${d}d ${h}h`);
@@ -587,9 +591,9 @@ document.addEventListener("submit", (e) => {
     device: matchMedia("(max-width: 820px)").matches ? "mobile" : "desktop" });
 })();
 
-/* El Apagón is over: after 6:00 AM (Panama) Oct 31 remove every trace of the event and send tickets.html to home */
+/* La Posada is over: after 6:00 AM (Idaho) Dec 19 remove every trace of the event and send tickets.html to home */
 (() => {
-  if (Date.now() < new Date("2026-10-31T06:00:00-05:00").getTime()) return;
+  if (Date.now() < new Date("2026-12-19T06:00:00-07:00").getTime()) return;
   $$(".nav-tix").forEach((a) => a.remove());
   $("#eventBar")?.remove(); $("#event")?.remove();
   document.body.classList.remove("has-event-bar");
