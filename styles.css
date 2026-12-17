@@ -750,3 +750,6 @@ body.has-event-bar .hero{padding-top:calc(120px + var(--bar-h))}
 .theme-xmas .home-event .wrap,.theme-xmas .tix-hero .wrap{position:relative;z-index:3}
 @keyframes xmSnow{from{background-position:0 0}to{background-position:60px 240px}}
 @media (prefers-reduced-motion:reduce){.theme-xmas .hero::after,.theme-xmas .home-event::after,.theme-xmas .tix-hero::after{animation:none}}
+
+/* music player turned off for now (2026-12-17) — delete this line to bring it back (also MUSIC_ON in script.js) */
+#player{display:none!important}

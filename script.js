@@ -431,6 +431,9 @@ $$(".logo-img").forEach((img) => {
 /* ---------- music player ---------- */
 (() => {
   const audio = $("#bgMusic"), player = $("#player"), vol = $("#plVol");
+  // Player turned off for now (2026-12-17). Set to true to bring it back.
+  const MUSIC_ON = false;
+  if (!MUSIC_ON) { audio?.removeAttribute("src"); audio?.load(); audio?.remove(); player?.remove(); return; }
   if (!audio) return;
   // Halloween soundtrack until Nov 1, then back to the regular track
   if (Date.now() < new Date("2026-11-01T00:00:00-06:00").getTime()) {
